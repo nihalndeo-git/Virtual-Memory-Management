@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Memory Management Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Virtual Memory Management Simulation</h1>
+    <div class="algo-controls">
+        <label for="algo-select"><strong>Page Replacement Algorithm:</strong></label>
+        <select id="algo-select">
+            <option value="FIFO">FIFO (First-In-First-Out)</option>
+            <option value="LRU">LRU (Least Recently Used)</option>
+        </select>
+        <span id="current-algo" style="margin-left: 20px;"></span>
+    </div>
+    <div class="container">
+        <div class="section" id="virtual-memory">
+            <h2>Virtual Memory</h2>
+            <div id="virtual-pages" class="memory-row"></div>
+        </div>
+        <div class="section" id="physical-memory">
+            <h2>Physical Memory (RAM)</h2>
+            <div id="physical-frames" class="memory-row"></div>
+        </div>
+        <div class="section" id="disk">
+            <h2>Disk</h2>
+            <div id="disk-pages" class="memory-row"></div>
+        </div>
+    </div>
+    <div id="user-input-panel" class="user-input-panel">
+        <h2>User Input Panel</h2>
+        <div class="input-row">
+            <label for="sequence-input"><strong>Page Reference Sequence:</strong></label>
+            <input id="sequence-input" type="text" placeholder="e.g., 7,0,1,2,0,3,0,4,2,3,0,3,2" />
+        </div>
+        <div class="input-row">
+            <label for="preset-select"><strong>Presets:</strong></label>
+            <select id="preset-select">
+                <option value="custom">Custom</option>
+                <option value="chrome">Chrome-like</option>
+                <option value="random">Random</option>
+                <option value="worst">Worst-case</option>
+            </select>
+            <button id="start-sim">Start Simulation</button>
+            <button id="enable-edit" disabled>Clear / Enable Edit</button>
+        </div>
+        <div id="input-error" class="input-error" aria-live="polite"></div>
+    </div>
+
+    <div class="controls">
+        <button id="next-step">Next Step</button>
+        <span id="step-indicator"></span>
+    <span id="status-indicator"></span>
+    </div>
+
+    <div class="status-panel-section">
+        <h2>Memory Status Panel</h2>
+        <div id="status-panel">
+            <span><strong>Total Steps:</strong> <span id="stat-total-steps"></span></span>
+            <span style="margin-left: 20px;"><strong>Page Hits:</strong> <span id="stat-hits"></span></span>
+            <span style="margin-left: 20px;"><strong>Page Faults:</strong> <span id="stat-faults"></span></span>
+            <span style="margin-left: 20px;"><strong>Fault Ratio:</strong> <span id="stat-fault-ratio"></span></span>
+            <span style="margin-left: 20px;"><strong>Current Step:</strong> <span id="stat-current-step"></span></span>
+        </div>
+    </div>
+
+    <div class="algo-summary-section">
+        <h2>Algorithm Comparison Summary</h2>
+        <div id="algo-summary" style="font-size:1.1em; color:#2a2a4a; margin-bottom:18px;">
+            <!-- summary text will appear here -->
+            <canvas id="algo-chart" width="300" height="160" style="max-width:100%;"></canvas>
+        </div>
+    </div>
+    <div class="page-table-section">
+        <h2>Page Table</h2>
+        <table id="page-table">
+            <thead>
+                <tr>
+                    <th>Virtual Page</th>
+                    <th>Physical Frame</th>
+                    <th>Valid Bit</th>
+                    <th>Last Used / Order</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Dynamic rows -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Chart.js CDN (falls back to canvas drawing if unavailable) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

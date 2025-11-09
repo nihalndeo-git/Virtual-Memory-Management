@@ -1,0 +1,222 @@
+.status-panel-section {
+    margin: 30px auto 0 auto;
+    width: 70%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 18px 24px 18px 24px;
+    margin-bottom: 10px;
+}
+#status-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 1.1em;
+    margin-top: 6px;
+    gap: 10px;
+}
+#status-panel span {
+    margin-right: 18px;
+}
+.page-table-section {
+    margin: 30px auto 0 auto;
+    width: 70%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 18px 24px 24px 24px;
+}
+#page-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+#page-table th, #page-table td {
+    border: 1px solid #bbb;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 1em;
+}
+#page-table th {
+    background: #e0e7ff;
+    font-weight: bold;
+}
+#page-table tr.highlight-hit td {
+    background: #d0ffd6;
+}
+#page-table tr.highlight-fault td {
+    background: #ffd6d6;
+}
+.page-table-section {
+    margin: 30px auto 0 auto;
+    width: 70%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 18px 24px 24px 24px;
+}
+#page-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+#page-table th, #page-table td {
+    border: 1px solid #bbb;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 1em;
+}
+#page-table th {
+    background: #e0e7ff;
+    font-weight: bold;
+}
+#page-table tr.highlight-hit td {
+    background: #d0ffd6;
+}
+#page-table tr.highlight-fault td {
+    background: #ffd6d6;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #e0e7ff 0%, #f4f4f4 100%);
+    margin: 0;
+    padding: 0;
+}
+h1 {
+    text-align: center;
+    margin-top: 20px;
+}
+.algo-controls {
+    text-align: center;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+#algo-select {
+    font-size: 1em;
+    padding: 4px 10px;
+    margin-left: 8px;
+}
+#current-algo {
+    font-size: 1em;
+    color: #333;
+}
+.container {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+}
+.section {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(60,60,120,0.10);
+    padding: 24px 20px 32px 20px;
+    width: 28%;
+    transition: box-shadow 0.3s;
+}
+.section:hover {
+    box-shadow: 0 8px 24px rgba(60,60,120,0.18);
+}
+.memory-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.page-box, .frame-box, .disk-box {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25em;
+    border-radius: 8px;
+    border: 2px solid #bbb;
+    background: #e0e7ff;
+    transition: box-shadow 0.4s, border-color 0.4s, background 0.4s, transform 0.4s;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    opacity: 1;
+}
+.page-box:hover, .frame-box:hover, .disk-box:hover {
+    box-shadow: 0 0 16px #b3b3ff;
+    background: #f0f4ff;
+}
+.frame-box {
+    background: #fffbe0;
+}
+.disk-box {
+    background: #e0e0e0;
+}
+.page-hit {
+    border-color: #4caf50;
+    box-shadow: 0 0 16px #4caf50;
+    background: #eaffea;
+    animation: hitPulse 0.5s;
+}
+.page-fault {
+    border-color: #f44336;
+    box-shadow: 0 0 16px #f44336;
+    background: #ffeaea;
+    animation: faultPulse 0.5s;
+}
+@keyframes hitPulse {
+    0% { box-shadow: 0 0 0 #4caf50; }
+    50% { box-shadow: 0 0 24px #4caf50; }
+    100% { box-shadow: 0 0 0 #4caf50; }
+}
+@keyframes faultPulse {
+    0% { box-shadow: 0 0 0 #f44336; }
+    50% { box-shadow: 0 0 24px #f44336; }
+    100% { box-shadow: 0 0 0 #f44336; }
+}
+.controls {
+    text-align: center;
+    margin-top: 20px;
+}
+#user-input-panel {
+    width: 70%;
+    margin: 18px auto 0 auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 16px 20px;
+}
+.user-input-panel .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+#sequence-input {
+    flex: 1 1 auto;
+    padding: 6px 8px;
+    font-size: 1em;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+.input-error {
+    margin-top: 8px;
+    color: #b00020;
+    font-weight: 600;
+}
+
+#algo-chart {
+    display: block;
+    margin-top: 12px;
+    background: #fff;
+    border-radius: 6px;
+}
+#status-indicator {
+    margin-left: 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+#step-indicator {
+    margin-left: 20px;
+    font-size: 1.1em;
+}
+#hit-fault-label {
+    font-size: 1.1em;
+    font-weight: bold;
+}
