@@ -371,22 +371,35 @@ function showAlgoSummary() {
 
 function renderAlgoChart(fifoFaults, lruFaults) {
     try {
+        console.log('renderAlgoChart called with', fifoFaults, lruFaults);
         const container = document.getElementById('algo-chart-container');
-        if (!container) return;
-        // Always recreate the canvas to avoid stale/detached contexts
-        // Remove existing canvas children
-        Array.from(container.querySelectorAll('canvas')).forEach(c => c.remove());
-        const canvas = document.createElement('canvas');
-        canvas.id = 'algo-chart-full';
-        canvas.style.width = '100%';
-        canvas.style.height = '100%';
-        container.appendChild(canvas);
-
-        // Destroy previous Chart.js instance if present
+        console.log('chart container element:', container);
+        if (!container) {
+            console.warn('No chart container found (#algo-chart-container)');
+            return;
+        }
+    // Ensure container and summary are visible before rendering
+    try { container.style.display = 'block'; container.style.visibility = 'visible'; container.style.height = container.style.height || '320px'; } catch(e) {}
+    const summaryDiv = document.getElementById('algo-summary');
+    if (summaryDiv) try { summaryDiv.style.display = 'block'; summaryDiv.style.visibility = 'visible'; } catch(e) {}
+        console.log('Existing chartInstance:', chartInstance, 'Chart global:', typeof window.Chart);
+        // Destroy previous Chart.js instance if present (before removing canvas)
         if (chartInstance) {
             try { chartInstance.destroy(); } catch (e) { console.warn('chart destroy failed', e); }
             chartInstance = null;
         }
+        // Remove existing canvas children to start fresh
+        Array.from(container.querySelectorAll('canvas')).forEach(c => c.remove());
+    const canvas = document.createElement('canvas');
+    canvas.id = 'algo-chart-full';
+    // Ensure canvas has explicit drawing size matching container to avoid zero-size rendering
+    const cWidth = container.clientWidth || 800;
+    const cHeight = container.clientHeight || 320;
+    canvas.width = Math.max(300, cWidth);
+    canvas.height = Math.max(160, cHeight);
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    container.appendChild(canvas);
 
         // If Chart.js is available, use it
         if (window.Chart && typeof window.Chart === 'function') {
@@ -439,8 +452,11 @@ function renderAlgoChart(fifoFaults, lruFaults) {
             // Fallback: draw simple bars on canvas
             drawBarChartOnCanvas(canvas, fifoFaults, lruFaults);
         }
+        // success - chart drawn (no extra message appended)
     } catch (err) {
         console.error('renderAlgoChart error', err);
+        const summaryDiv = document.getElementById('algo-summary');
+        if (summaryDiv) summaryDiv.insertAdjacentHTML('beforeend', `<div style="margin-top:8px;color:#b00020;">Chart error: ${err.message}</div>`);
     }
 }
 
