@@ -420,12 +420,20 @@ function renderAlgoChart(fifoFaults, lruFaults) {
                     responsive: true,
                     maintainAspectRatio: false,
                     scales: {
-                        x: { grid: { display: false } },
-                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#e6f4ff' },
+                            title: { display: true, text: 'Algorithm', color: '#e6f4ff', font: { size: 12 } }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { precision: 0, color: '#e6f4ff' },
+                            title: { display: true, text: 'Page Faults', color: '#e6f4ff', font: { size: 12 } }
+                        }
                     },
                     plugins: {
-                        legend: { display: false },
-                        title: { display: true, text: 'Algorithm Page Fault Comparison', font: { size: 16 } },
+                        legend: { display: false, labels: { color: '#e6f4ff' } },
+                        title: { display: true, text: 'Algorithm Page Fault Comparison', font: { size: 18 }, color: '#e6f4ff' },
                         tooltip: { enabled: true }
                     }
                 },
@@ -434,7 +442,8 @@ function renderAlgoChart(fifoFaults, lruFaults) {
                     afterDatasetDraw(chart, args, options) {
                         const { ctx, data } = chart;
                         ctx.save();
-                        ctx.fillStyle = '#222';
+                        // draw numeric labels in light color for visibility on dark background
+                        ctx.fillStyle = '#e6f4ff';
                         ctx.font = '14px Arial';
                         const meta = chart.getDatasetMeta(0);
                         meta.data.forEach((bar, i) => {
@@ -479,11 +488,23 @@ function drawBarChartOnCanvas(canvas, fifoFaults, lruFaults) {
     const lruH = lruFaults * scale;
     ctx.fillStyle = '#8e5ea2';
     ctx.fillRect(margin + 20 + barWidth + 30, h - margin - lruH, barWidth, lruH);
-    // Labels
-    ctx.fillStyle = '#222';
+    // Labels and axis titles in light color for dark theme
+    ctx.fillStyle = '#e6f4ff';
     ctx.font = '12px Arial';
-    ctx.fillText(`FIFO (${fifoFaults})`, margin + 20, h - margin + 14);
-    ctx.fillText(`LRU (${lruFaults})`, margin + 20 + barWidth + 30, h - margin + 14);
+    // X labels
+    ctx.textAlign = 'center';
+    ctx.fillText(`FIFO (${fifoFaults})`, margin + 20 + barWidth/2, h - margin + 14);
+    ctx.fillText(`LRU (${lruFaults})`, margin + 20 + barWidth + 30 + barWidth/2, h - margin + 14);
+    // Chart title
+    ctx.font = '16px Arial';
+    ctx.fillText('Algorithm Page Fault Comparison', w/2, 18);
+    // Y-axis label (rotated)
+    ctx.save();
+    ctx.translate(12, h/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.font = '12px Arial';
+    ctx.fillText('Page Faults', 0, 0);
+    ctx.restore();
 }
 
 function resetSimulation() {

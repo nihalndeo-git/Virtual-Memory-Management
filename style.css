@@ -1,9 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Poppins:wght@600&display=swap');
 .status-panel-section {
     margin: 30px auto 0 auto;
     width: 70%;
-    background: #fff;
+    background: #071229; /* dark card background */
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
     padding: 18px 24px 18px 24px;
     margin-bottom: 10px;
 }
@@ -21,9 +22,9 @@
 .page-table-section {
     margin: 30px auto 0 auto;
     width: 70%;
-    background: #fff;
+    background: #071229;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
     padding: 18px 24px 24px 24px;
 }
 #page-table {
@@ -32,27 +33,31 @@
     margin-top: 10px;
 }
 #page-table th, #page-table td {
-    border: 1px solid #bbb;
+    border: 1px solid rgba(255,255,255,0.06);
     padding: 8px 12px;
     text-align: center;
     font-size: 1em;
+    color: #dfeffb;
 }
 #page-table th {
-    background: #e0e7ff;
-    font-weight: bold;
+    background: rgba(42,157,244,0.08);
+    font-weight: 600;
+    color: #e6f4ff;
 }
 #page-table tr.highlight-hit td {
-    background: #d0ffd6;
+    background: rgba(40,167,69,0.12);
+    color: #eaffea;
 }
 #page-table tr.highlight-fault td {
-    background: #ffd6d6;
+    background: rgba(226,75,75,0.12);
+    color: #ffecec;
 }
 .page-table-section {
     margin: 30px auto 0 auto;
     width: 70%;
-    background: #fff;
+    background: #071229;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
     padding: 18px 24px 24px 24px;
 }
 #page-table {
@@ -78,13 +83,14 @@
 }
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(120deg, #e0e7ff 0%, #f4f4f4 100%);
+    background: linear-gradient(180deg, #020615 0%, #071229 100%);
     margin: 0;
     padding: 0;
 }
 h1 {
     text-align: center;
     margin-top: 20px;
+    color: #e6f4ff;
 }
 .algo-controls {
     text-align: center;
@@ -95,10 +101,11 @@ h1 {
     font-size: 1em;
     padding: 4px 10px;
     margin-left: 8px;
+    /* color:#000000; */
 }
 #current-algo {
     font-size: 1em;
-    color: #333;
+    color: #cfeeff;
 }
 .container {
     display: flex;
@@ -106,15 +113,15 @@ h1 {
     margin: 30px 0;
 }
 .section {
-    background: #fff;
+    background: linear-gradient(180deg,#071229, #0b2a3d);
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(60,60,120,0.10);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.6);
     padding: 24px 20px 32px 20px;
     width: 28%;
     transition: box-shadow 0.3s;
 }
 .section:hover {
-    box-shadow: 0 8px 24px rgba(60,60,120,0.18);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.75);
 }
 .memory-row {
     display: flex;
@@ -130,8 +137,8 @@ h1 {
     justify-content: center;
     font-size: 1.25em;
     border-radius: 8px;
-    border: 2px solid #bbb;
-    background: #e0e7ff;
+    border: 2px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.03);
     transition: box-shadow 0.4s, border-color 0.4s, background 0.4s, transform 0.4s;
     cursor: pointer;
     position: relative;
@@ -139,25 +146,25 @@ h1 {
     opacity: 1;
 }
 .page-box:hover, .frame-box:hover, .disk-box:hover {
-    box-shadow: 0 0 16px #b3b3ff;
-    background: #f0f4ff;
+    box-shadow: 0 0 18px rgba(42,157,244,0.14);
+    background: rgba(42,157,244,0.05);
 }
 .frame-box {
-    background: #fffbe0;
+    background: rgba(255,255,255,0.02);
 }
 .disk-box {
-    background: #e0e0e0;
+    background: rgba(255,255,255,0.01);
 }
 .page-hit {
-    border-color: #4caf50;
-    box-shadow: 0 0 16px #4caf50;
-    background: #eaffea;
+    border-color: rgba(40,167,69,0.9);
+    box-shadow: 0 0 18px rgba(40,167,69,0.18);
+    background: rgba(40,167,69,0.06);
     animation: hitPulse 0.5s;
 }
 .page-fault {
-    border-color: #f44336;
-    box-shadow: 0 0 16px #f44336;
-    background: #ffeaea;
+    border-color: rgba(226,75,75,0.95);
+    box-shadow: 0 0 18px rgba(226,75,75,0.18);
+    background: rgba(226,75,75,0.06);
     animation: faultPulse 0.5s;
 }
 @keyframes hitPulse {
@@ -177,9 +184,9 @@ h1 {
 #user-input-panel {
     width: 70%;
     margin: 18px auto 0 auto;
-    background: #fff;
+    background: #071229;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
     padding: 16px 20px;
 }
 .user-input-panel .input-row {
@@ -197,19 +204,25 @@ h1 {
 }
 .input-error {
     margin-top: 8px;
-    color: #b00020;
+    color: #ffb4b4;
     font-weight: 600;
 }
 
 #algo-chart {
     display: block;
     margin-top: 12px;
-    background: #fff;
+    background: transparent;
     border-radius: 6px;
     width: 320px;
     height: 160px;
     max-width: 100%;
     max-height: 160px;
+}
+
+#algo-chart-full {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
 }
 
 #algo-chart-full {
@@ -224,20 +237,79 @@ h1 {
     height: 320px;
     margin: 12px auto 18px auto;
     padding: 8px;
-    background: #fff;
+    background: linear-gradient(180deg, rgba(15,30,45,0.6), rgba(10,20,35,0.6));
     border-radius: 8px;
-    box-shadow: 0 4px 18px rgba(60,60,120,0.08);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.03);
 }
 #status-indicator {
     margin-left: 20px;
     font-weight: bold;
     font-size: 1.1em;
+    color: #dff3ff;
 }
 #step-indicator {
     margin-left: 20px;
     font-size: 1.1em;
+    color: #dff3ff;
 }
 #hit-fault-label {
     font-size: 1.1em;
     font-weight: bold;
 }
+
+/* High-specificity overrides to ensure readable text on dark theme
+   and to keep page table headers black as requested. */
+html, body, .section, .container, .status-panel-section, .page-table-section,
+#status-panel, h1, h2, h3, h4, label, table, td {
+    color: #e6f4ff !important; /* light, readable text for main UI */
+}
+
+/* Page table headers should be black on a light header background */
+#page-table th {
+    background: #e0e7ff !important;
+    color: #000000 !important;
+}
+
+/* Ensure small text elements like status spans are readable */
+#status-panel span, #status-panel strong {
+    color: #e6f4ff !important;
+}
+
+/* Form controls: make the visible text inside selects, options, inputs
+   and buttons BLACK as requested by the user. We keep placeholders
+   slightly dim but readable. */
+button, input, select, textarea {
+    color: #000000 !important; /* user asked for black text in controls */
+    caret-color: #000000 !important;
+}
+
+/* Select dropdown options */
+select option, option {
+    color: #000000 !important;
+    background: #ffffff !important;
+}
+
+/* Placeholder text should be visible but not fully black */
+::placeholder { color: rgba(0,0,0,0.6) !important; }
+:-ms-input-placeholder { color: rgba(0,0,0,0.6) !important; }
+::-ms-input-placeholder { color: rgba(0,0,0,0.6) !important; }
+
+/* Make sure links (if any) are visible */
+a { color: #7fc7ff !important; }
+
+/* Page title styling: slightly larger and more refined for subtle aesthetics */
+body h1 {
+  font-family: 'Orbitron', 'Poppins', sans-serif;
+  font-size: 3.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.2px !important;
+  text-transform: uppercase;
+  margin-top: 20px !important;
+  color: #e6f4ff !important;
+  text-shadow: 0 4px 20px rgba(30, 144, 255, 0.6), 0 0 20px rgba(30, 144, 255, 0.4);
+  background: linear-gradient(90deg, #80d0ff 0%, #c2f0ff 50%, #80d0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
