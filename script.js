@@ -141,6 +141,28 @@ function recordStepMetrics() {
     updateIndicators('');
 }
 
+// --- Address Translation Helper ---
+function toHex(n) {
+    return '0x' + n.toString(16).toUpperCase();
+}
+
+function formatTranslation(page, frame, offset) {
+    // page: virtual page number (integer)
+    // frame: physical frame index or null if not present
+    // offset: integer < 4096
+    const pageBase = page * 0x1000;
+    const virtualAddr = pageBase + offset;
+    let out = `Virtual Address: ${toHex(virtualAddr)} → Page ${page}, Offset ${offset}`;
+    if (frame === null || frame === -1) {
+        out += ` → Page not in RAM; will be loaded from Disk`;
+    } else {
+        const physBase = frame * 0x1000;
+        const physicalAddr = physBase + offset;
+        out += ` → Frame ${frame} → Physical Address: ${toHex(physicalAddr)}`;
+    }
+    return out;
+}
+
 // --- User Input Helpers ---
 function parseSequence(input) {
     if (!input || input.trim() === '') {
@@ -245,12 +267,24 @@ function nextStep() {
             lruStack = lruStack.filter(idx => idx !== frameIdx);
             lruStack.push(frameIdx);
         }
+        // Show address translation for hit
+        try {
+            const transDiv = document.getElementById('translation-box');
+            const offset = 35; // fixed small offset for consistent display
+            if (transDiv) transDiv.textContent = formatTranslation(requestedPage, frameIdx, offset);
+        } catch (e) { console.warn('translation update failed', e); }
     } else {
         // Page Fault
         status = `Page ${requestedPage} - FAULT!`;
         pageFaults++;
         // Find empty frame or replace
         let emptyIdx = ramFrames.indexOf(null);
+        // Before loading, show translation that page is not in RAM
+        try {
+            const transDiv = document.getElementById('translation-box');
+            const offset = 35;
+            if (transDiv) transDiv.textContent = formatTranslation(requestedPage, null, offset);
+        } catch (e) { console.warn('translation update failed', e); }
         if (emptyIdx !== -1) {
             ramFrames[emptyIdx] = requestedPage;
             if (currentAlgo === 'FIFO') {
@@ -259,6 +293,12 @@ function nextStep() {
                 lruStack.push(emptyIdx);
             }
             faultIdx = emptyIdx;
+            // After loading, update translation to show new mapping
+            try {
+                const transDiv = document.getElementById('translation-box');
+                const offset = 35;
+                if (transDiv) setTimeout(() => { transDiv.textContent = formatTranslation(requestedPage, emptyIdx, offset); }, 220);
+            } catch (e) { console.warn('translation update failed', e); }
         } else {
             if (currentAlgo === 'FIFO') {
                 // FIFO replacement
@@ -266,12 +306,22 @@ function nextStep() {
                 ramFrames[outIdx] = requestedPage;
                 fifoQueue.push(outIdx);
                 faultIdx = outIdx;
+                try {
+                    const transDiv = document.getElementById('translation-box');
+                    const offset = 35;
+                    if (transDiv) setTimeout(() => { transDiv.textContent = formatTranslation(requestedPage, outIdx, offset); }, 220);
+                } catch (e) { console.warn('translation update failed', e); }
             } else if (currentAlgo === 'LRU') {
                 // LRU replacement
                 const outIdx = lruStack.shift();
                 ramFrames[outIdx] = requestedPage;
                 lruStack.push(outIdx);
                 faultIdx = outIdx;
+                try {
+                    const transDiv = document.getElementById('translation-box');
+                    const offset = 35;
+                    if (transDiv) setTimeout(() => { transDiv.textContent = formatTranslation(requestedPage, outIdx, offset); }, 220);
+                } catch (e) { console.warn('translation update failed', e); }
             }
         }
     }
@@ -353,7 +403,7 @@ function showAlgoSummary() {
     if (summaryDiv) {
         console.log('showAlgoSummary: fifoFaults=', fifoFaults, 'lruFaults=', lruFaults, 'best=', best);
         summaryDiv.style.display = 'block';
-        summaryDiv.innerHTML = `<div class='summary-text'><b>FIFO:</b> ${fifoFaults} faults<br><b>LRU:</b> ${lruFaults} faults<br><b>Best:</b> ${best}<br><span style="color:#444;">${reason}</span></div>`;
+    summaryDiv.innerHTML = `<div class='summary-text'><b>FIFO:</b> ${fifoFaults} faults<br><b>LRU:</b> ${lruFaults} faults<br><b>Best:</b> ${best}<br><span class="summary-reason">${reason}</span></div>`;
         // Show chart container above the page table
         const chartContainer = document.getElementById('algo-chart-container');
         if (chartContainer) {

@@ -313,3 +313,20 @@ body h1 {
   -webkit-text-fill-color: transparent;
 }
 
+/* Fix: highlighted page-table rows should have dark text for readability
+   (the highlight background is pale; use dark text to ensure contrast) */
+#page-table tr.highlight-hit td,
+#page-table tr.highlight-fault td {
+    color: #000000 !important;
+}
+
+/* Algorithm summary should be readable on dark background */
+#algo-summary, .summary-text, .summary-reason {
+    color: #e6f4ff !important;
+}
+
+/* Also make sure any inline styles trying to force dark color are overridden */
+#algo-summary * {
+    color: inherit !important;
+}
+
