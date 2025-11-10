@@ -206,6 +206,27 @@ h1 {
     margin-top: 12px;
     background: #fff;
     border-radius: 6px;
+    width: 320px;
+    height: 160px;
+    max-width: 100%;
+    max-height: 160px;
+}
+
+#algo-chart-full {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+.chart-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 320px;
+    margin: 12px auto 18px auto;
+    padding: 8px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(60,60,120,0.08);
 }
 #status-indicator {
     margin-left: 20px;

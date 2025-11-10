@@ -351,54 +351,104 @@ function showAlgoSummary() {
     }
     const summaryDiv = document.getElementById('algo-summary');
     if (summaryDiv) {
+        console.log('showAlgoSummary: fifoFaults=', fifoFaults, 'lruFaults=', lruFaults, 'best=', best);
+        summaryDiv.style.display = 'block';
         summaryDiv.innerHTML = `<div class='summary-text'><b>FIFO:</b> ${fifoFaults} faults<br><b>LRU:</b> ${lruFaults} faults<br><b>Best:</b> ${best}<br><span style="color:#444;">${reason}</span></div>`;
-        // Render chart comparing FIFO vs LRU using algoResults (when available)
-        try {
-            renderAlgoChart(fifoFaults, lruFaults);
-        } catch (err) {
-            // If chart rendering fails, leave summary text visible
-            console.error('Chart render failed:', err);
+        // Show chart container above the page table
+        const chartContainer = document.getElementById('algo-chart-container');
+        if (chartContainer) {
+            chartContainer.style.display = 'block';
+            try {
+                renderAlgoChart(fifoFaults, lruFaults);
+            } catch (err) {
+                console.error('Chart render failed:', err);
+            }
         }
+        // Bring summary into view
+        try { summaryDiv.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(e) {}
     }
 }
 
 function renderAlgoChart(fifoFaults, lruFaults) {
-    const canvas = document.getElementById('algo-chart');
-    if (!canvas) return;
-    // If Chart.js is available, use it
-    if (window.Chart && typeof window.Chart === 'function') {
-        // Destroy previous instance if exists
+    try {
+        const container = document.getElementById('algo-chart-container');
+        if (!container) return;
+        // Always recreate the canvas to avoid stale/detached contexts
+        // Remove existing canvas children
+        Array.from(container.querySelectorAll('canvas')).forEach(c => c.remove());
+        const canvas = document.createElement('canvas');
+        canvas.id = 'algo-chart-full';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        container.appendChild(canvas);
+
+        // Destroy previous Chart.js instance if present
         if (chartInstance) {
-            try { chartInstance.destroy(); } catch(e) {}
+            try { chartInstance.destroy(); } catch (e) { console.warn('chart destroy failed', e); }
             chartInstance = null;
         }
-        const ctx = canvas.getContext('2d');
-        chartInstance = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: ['FIFO', 'LRU'],
-                datasets: [{
-                    label: 'Page Faults',
-                    data: [fifoFaults, lruFaults],
-                    backgroundColor: ['#3e95cd', '#8e5ea2']
+
+        // If Chart.js is available, use it
+        if (window.Chart && typeof window.Chart === 'function') {
+            const ctx = canvas.getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['FIFO', 'LRU'],
+                    datasets: [{
+                        label: 'Page Faults',
+                        data: [fifoFaults, lruFaults],
+                        backgroundColor: ['#3e95cd', '#8e5ea2'],
+                        borderRadius: 6,
+                        barThickness: 'flex'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Algorithm Page Fault Comparison', font: { size: 16 } },
+                        tooltip: { enabled: true }
+                    }
+                },
+                plugins: [{
+                    id: 'drawValues',
+                    afterDatasetDraw(chart, args, options) {
+                        const { ctx, data } = chart;
+                        ctx.save();
+                        ctx.fillStyle = '#222';
+                        ctx.font = '14px Arial';
+                        const meta = chart.getDatasetMeta(0);
+                        meta.data.forEach((bar, i) => {
+                            const val = data.datasets[0].data[i];
+                            const x = bar.x;
+                            const y = bar.y - 8;
+                            ctx.textAlign = 'center';
+                            ctx.fillText(String(val), x, y);
+                        });
+                        ctx.restore();
+                    }
                 }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true, precision:0 } },
-            }
-        });
-    } else {
-        // Fallback: draw simple bars on canvas
-        drawBarChartOnCanvas(canvas, fifoFaults, lruFaults);
+            });
+        } else {
+            // Fallback: draw simple bars on canvas
+            drawBarChartOnCanvas(canvas, fifoFaults, lruFaults);
+        }
+    } catch (err) {
+        console.error('renderAlgoChart error', err);
     }
 }
 
 function drawBarChartOnCanvas(canvas, fifoFaults, lruFaults) {
     const ctx = canvas.getContext('2d');
-    const w = canvas.width;
-    const h = canvas.height;
+    // use client size so CSS scaling is respected
+    const w = canvas.clientWidth || canvas.width;
+    const h = canvas.clientHeight || canvas.height;
     ctx.clearRect(0,0,w,h);
     // simple margins and bar dims
     const margin = 24;
@@ -433,9 +483,13 @@ function resetSimulation() {
     renderDisk();
     renderPageTable();
     updateIndicators('');
-    // Hide summary until simulation is finished
+    // Hide/clear summary only if no algorithm results exist yet
     const summaryDiv = document.getElementById('algo-summary');
-    if (summaryDiv) summaryDiv.innerHTML = '';
+    const chartContainer = document.getElementById('algo-chart-container');
+    if (algoResults.FIFO === null && algoResults.LRU === null) {
+        if (summaryDiv) summaryDiv.innerHTML = '';
+        if (chartContainer) chartContainer.style.display = 'none';
+    }
     // If switching algorithm, don't clear the other result
     // But if both are null (first load or full reset), clear both
     if (algoResults.FIFO === null && algoResults.LRU === null) {
@@ -497,6 +551,26 @@ if (enableEditBtn) enableEditBtn.addEventListener('click', () => {
     // resetSimulation enables Next Step; keep it disabled while editing
     nextStepBtn.disabled = true;
 });
+
+// Manual render-summary button (helps when summary disappears)
+const renderSummaryBtn = document.getElementById('render-summary');
+if (renderSummaryBtn) {
+    renderSummaryBtn.addEventListener('click', () => {
+        if (algoResults.FIFO === null && algoResults.LRU === null) {
+            alert('No results available yet. Run both algorithms first to generate a comparison.');
+            return;
+        }
+        // If both exist, show summary; if only one exists, still render what we have
+        console.log('renderSummary clicked, algoResults=', algoResults);
+        try {
+            showAlgoSummary();
+        } catch (err) {
+            console.error('showAlgoSummary failed:', err);
+            const summaryDiv = document.getElementById('algo-summary');
+            if (summaryDiv) summaryDiv.textContent = 'Failed to render summary: ' + err.message;
+        }
+    });
+}
 
 // --- Initial Render ---
 resetSimulation();

@@ -52,6 +52,7 @@
 
     <div class="controls">
         <button id="next-step">Next Step</button>
+        <button id="render-summary" style="margin-left:12px;">Show Summary / Render Chart</button>
         <span id="step-indicator"></span>
     <span id="status-indicator"></span>
     </div>
@@ -64,16 +65,17 @@
             <span style="margin-left: 20px;"><strong>Page Faults:</strong> <span id="stat-faults"></span></span>
             <span style="margin-left: 20px;"><strong>Fault Ratio:</strong> <span id="stat-fault-ratio"></span></span>
             <span style="margin-left: 20px;"><strong>Current Step:</strong> <span id="stat-current-step"></span></span>
+            <span style="margin-left: 20px;"><strong>Efficiency:</strong> <span id="stat-efficiency"></span></span>
+            <span style="margin-left: 20px;"><strong>Avg Time / Step:</strong> <span id="stat-avg-time"></span></span>
+            <span style="margin-left: 20px;"><strong>Total Unique Pages:</strong> <span id="stat-unique-pages"></span></span>
+            <span style="margin-left: 20px;"><strong>Peak Frames Used:</strong> <span id="stat-peak-frames"></span></span>
         </div>
+    </div>
+    <!-- Chart container (hidden until both algorithms complete) -->
+    <div id="algo-chart-container" class="chart-container" style="display:none;">
+        <canvas id="algo-chart-full"></canvas>
     </div>
 
-    <div class="algo-summary-section">
-        <h2>Algorithm Comparison Summary</h2>
-        <div id="algo-summary" style="font-size:1.1em; color:#2a2a4a; margin-bottom:18px;">
-            <!-- summary text will appear here -->
-            <canvas id="algo-chart" width="300" height="160" style="max-width:100%;"></canvas>
-        </div>
-    </div>
     <div class="page-table-section">
         <h2>Page Table</h2>
         <table id="page-table">
@@ -90,7 +92,6 @@
             </tbody>
         </table>
     </div>
-
     <!-- Chart.js CDN (falls back to canvas drawing if unavailable) -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
